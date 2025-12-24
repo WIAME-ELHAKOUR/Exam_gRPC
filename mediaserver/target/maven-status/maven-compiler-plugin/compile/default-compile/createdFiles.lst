@@ -1,0 +1,10 @@
+org\example\mediaserver\entity\CreatorEntity.class
+org\example\mediaserver\service\VideoService.class
+org\example\mediaserver\dao\VideoDao.class
+org\example\mediaserver\mapper\MapperConfig.class
+org\example\mediaserver\mapper\VideoMapper.class
+org\example\mediaserver\mapper\CreatorMapper.class
+org\example\mediaserver\entity\VideoEntity.class
+org\example\mediaserver\MediaServerApplication.class
+org\example\mediaserver\service\CreatorService.class
+org\example\mediaserver\dao\CreatorDao.class

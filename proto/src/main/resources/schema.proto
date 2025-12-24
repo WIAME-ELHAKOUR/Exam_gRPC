@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package org.xproce.lab;
+
+option java_multiple_files = true;
+
+// Messages pour les requêtes
+message VideoIdRequest {
+  string id = 1;
+}
+
+message CreatorIdRequest {
+  string id = 1;
+}
+
+message UploadVideoRequest {
+  string title = 1;
+  string description = 2;
+  string url = 3;
+  int32 durationSeconds = 4;
+  Creator creator = 5;
+}
+
+// Messages pour les entités
+message Creator {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+message Video {
+  string id = 1;
+  string title = 2;
+  string description = 3;
+  string url = 4;
+  int32 durationSeconds = 5;
+  Creator creator = 6;
+}
+
+message VideoStream {
+  repeated Video videos = 1;
+}
+
+// Services gRPC
+service CreatorService {
+  rpc getCreator (CreatorIdRequest) returns (Creator);
+  rpc getCreatorVideos (CreatorIdRequest) returns (VideoStream);
+}
+
+service VideoService {
+  rpc uploadVideo (UploadVideoRequest) returns (Video);
+  rpc getVideo (VideoIdRequest) returns (Video);
+}

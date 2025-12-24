@@ -1,0 +1,11 @@
+org\example\mediaclient\mapper\MapperConfig.class
+org\example\mediaclient\mapper\CreatorMapper.class
+org\example\mediaclient\controller\CreatorController.class
+org\example\mediaclient\mapper\VideoMapper.class
+org\example\mediaclient\dto\VideoDto.class
+org\example\mediaclient\service\CreatorServiceClient.class
+org\example\mediaclient\service\VideoServiceClient.class
+org\example\mediaclient\dto\CreatorDto.class
+org\example\mediaclient\MediaClientApplication.class
+org\example\mediaclient\dto\UploadVideoRequestDto.class
+org\example\mediaclient\controller\VideoController.class

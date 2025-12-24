@@ -1,0 +1,534 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "MediaApp gRPC - API Collection",
+    "description": "Collection complète pour tester l'API REST du projet MediaApp gRPC MicroServices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345678"
+  },
+  "item": [
+    {
+      "name": "Videos",
+      "item": [
+        {
+          "name": "1. Test Upload Video (GET)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has video data\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('title');",
+                  "    pm.expect(jsonData).to.have.property('creator');",
+                  "});",
+                  "",
+                  "// Sauvegarder l'ID de la vidéo pour les tests suivants",
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set(\"video_id\", jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "test"
+              ]
+            },
+            "description": "Test rapide pour uploader une vidéo avec des données prédéfinies"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Upload Video (POST)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Video was created successfully\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData.title).to.eql(\"Introduction à gRPC\");",
+                  "    pm.expect(jsonData.creator.name).to.eql(\"Xproce\");",
+                  "});",
+                  "",
+                  "// Sauvegarder l'ID pour les tests suivants",
+                  "var jsonData = pm.response.json();",
+                  "pm.environment.set(\"uploaded_video_id\", jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introduction à gRPC\",\n  \"description\": \"Tutoriel complet sur gRPC avec Java et Spring Boot\",\n  \"url\": \"https://github.com/badrhr/gRPC101\",\n  \"durationSeconds\": 600,\n  \"creator\": {\n    \"id\": \"2\",\n    \"name\": \"Xproce\",\n    \"email\": \"hirchoua.badr@gmail.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/videos/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "upload"
+              ]
+            },
+            "description": "Uploader une vidéo personnalisée avec tous les détails"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Upload Video - Spring Boot Tutorial",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Video Spring Boot created\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.title).to.eql(\"Introduction à Spring Boot\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Introduction à Spring Boot\",\n  \"description\": \"Tutoriel complet sur Spring Boot et ses fonctionnalités\",\n  \"url\": \"https://example.com/spring-boot-tutorial\",\n  \"durationSeconds\": 900,\n  \"creator\": {\n    \"id\": \"2\",\n    \"name\": \"Xproce\",\n    \"email\": \"hirchoua.badr@gmail.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/videos/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "upload"
+              ]
+            },
+            "description": "Exemple d'upload d'une deuxième vidéo"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Upload Video - Microservices Architecture",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Video Microservices created\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.title).to.eql(\"Architecture Microservices\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Architecture Microservices\",\n  \"description\": \"Guide complet sur l'architecture microservices avec gRPC\",\n  \"url\": \"https://example.com/microservices\",\n  \"durationSeconds\": 1200,\n  \"creator\": {\n    \"id\": \"2\",\n    \"name\": \"Xproce\",\n    \"email\": \"hirchoua.badr@gmail.com\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/videos/upload",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "upload"
+              ]
+            },
+            "description": "Exemple d'upload d'une troisième vidéo"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Get Video by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Video details are returned\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('title');",
+                  "    pm.expect(jsonData).to.have.property('description');",
+                  "    pm.expect(jsonData).to.have.property('url');",
+                  "    pm.expect(jsonData).to.have.property('durationSeconds');",
+                  "    pm.expect(jsonData).to.have.property('creator');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/{{uploaded_video_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "{{uploaded_video_id}}"
+              ]
+            },
+            "description": "Récupérer une vidéo par son ID (utilise l'ID sauvegardé de l'upload précédent)"
+          },
+          "response": []
+        },
+        {
+          "name": "6. Get Video by ID - Manual",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/YOUR_VIDEO_ID_HERE",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "YOUR_VIDEO_ID_HERE"
+              ]
+            },
+            "description": "Récupérer une vidéo par son ID (remplacez YOUR_VIDEO_ID_HERE par un ID réel)"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints pour gérer les vidéos"
+    },
+    {
+      "name": "Creators",
+      "item": [
+        {
+          "name": "1. Get Creator by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Creator details are returned\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('id');",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData).to.have.property('email');",
+                  "    pm.expect(jsonData.id).to.eql(\"2\");",
+                  "    pm.expect(jsonData.name).to.eql(\"Xproce\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/creators/2",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "creators",
+                "2"
+              ]
+            },
+            "description": "Récupérer les informations d'un créateur par son ID"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Get Creator by ID - Creator 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Creator 1 details are returned\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.id).to.eql(\"1\");",
+                  "    pm.expect(jsonData.name).to.eql(\"John Doe\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/creators/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "creators",
+                "1"
+              ]
+            },
+            "description": "Récupérer les informations du créateur John Doe (ID: 1)"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Get Creator Videos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Videos array is returned\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test(\"Videos belong to creator 2\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.length > 0) {",
+                  "        jsonData.forEach(function(video) {",
+                  "            pm.expect(video.creator.id).to.eql(\"2\");",
+                  "        });",
+                  "    }",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/creators/2/videos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "creators",
+                "2",
+                "videos"
+              ]
+            },
+            "description": "Récupérer toutes les vidéos d'un créateur spécifique"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Get Creator 1 Videos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Videos array is returned\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/creators/1/videos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "creators",
+                "1",
+                "videos"
+              ]
+            },
+            "description": "Récupérer toutes les vidéos du créateur John Doe"
+          },
+          "response": []
+        }
+      ],
+      "description": "Endpoints pour gérer les créateurs"
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Ping Server",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Server is running\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/videos/test",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "videos",
+                "test"
+              ]
+            },
+            "description": "Vérifier que le serveur répond correctement"
+          },
+          "response": []
+        }
+      ],
+      "description": "Vérification de l'état du serveur"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8081",
+      "type": "string"
+    },
+    {
+      "key": "video_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "uploaded_video_id",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
